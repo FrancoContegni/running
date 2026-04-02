@@ -1,10 +1,18 @@
-// Stubbed in Phase 1 (D-14) — actual Rebill webhook integration is Phase 3
-import { NextResponse } from 'next/server'
+import { NextResponse, type NextRequest } from 'next/server'
 
-export async function POST(_request: Request) {
-  // TODO Phase 3: Implement Rebill webhook handler
-  // - Verify webhook signature using REBILL_WEBHOOK_SECRET
-  // - Handle payment.success event: create Supabase Auth user, link lead to user
-  // - Handle subscription.cancelled event: update user access
-  return NextResponse.json({ received: true })
+// Rebill webhook stub — actual implementation in Phase 3
+// Env vars: REBILL_API_KEY, REBILL_WEBHOOK_SECRET
+export async function POST(request: NextRequest) {
+  // TODO Phase 3: Verify webhook signature using REBILL_WEBHOOK_SECRET
+  // TODO Phase 3: Parse event type (subscription.created, payment.succeeded, etc.)
+  // TODO Phase 3: Create Supabase Auth user from lead record
+  // TODO Phase 3: Link lead.assigned_level to profiles.level (ACCS-07)
+  // TODO Phase 3: Update subscription status in subscriptions table
+
+  console.log('[Rebill Webhook] Received event (stub)')
+
+  return NextResponse.json(
+    { received: true, message: 'Webhook stub — not yet processing events' },
+    { status: 200 }
+  )
 }

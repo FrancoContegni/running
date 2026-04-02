@@ -20,7 +20,9 @@
     "loginWithGoogle": "Continuar con Google",
     "loginWithFacebook": "Continuar con Facebook",
     "invalidOtp": "Codigo invalido. Intenta de nuevo.",
-    "otpExpired": "El codigo expiro. Solicita uno nuevo."
+    "otpExpired": "El codigo expiro. Solicita uno nuevo.",
+    "loading": "Cargando...",
+    "back": "Volver"
   },
   "nav": {
     "home": "Inicio",

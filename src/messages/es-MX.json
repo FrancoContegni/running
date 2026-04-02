@@ -13,7 +13,9 @@
     "loginWithGoogle": "Continuar con Google",
     "loginWithFacebook": "Continuar con Facebook",
     "invalidOtp": "Codigo invalido. Intenta de nuevo.",
-    "otpExpired": "El codigo vencio. Solicita uno nuevo."
+    "otpExpired": "El codigo vencio. Solicita uno nuevo.",
+    "loading": "Cargando...",
+    "back": "Regresar"
   },
   "nav": {
     "dashboard": "Mi entrenamiento",
