@@ -36,13 +36,13 @@ Requirements for initial release. Each maps to roadmap phases.
 
 ### Access Control & Onboarding
 
-- [ ] **ACCS-01**: User can create an account and manage their profile
+- [x] **ACCS-01**: User can create an account and manage their profile
 - [ ] **ACCS-02**: User can view their subscription status and manage billing (update card, view invoices)
 - [ ] **ACCS-03**: User can cancel their subscription through Rebill customer portal
 - [ ] **ACCS-04**: User must upload a medical certificate after purchasing before accessing training content
 - [ ] **ACCS-05**: Training content is fully blocked until medical certificate is uploaded and approved by admin
 - [ ] **ACCS-06**: User receives email notification when their medical certificate is approved
-- [ ] **ACCS-07**: Level assignment (from assessment) persists correctly through Rebill checkout and into the user's account
+- [x] **ACCS-07**: Level assignment (from assessment) persists correctly through Rebill checkout and into the user's account
 
 ### Tracking & Remarketing
 
@@ -98,8 +98,8 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| ACCS-01 | Phase 1 | Pending |
-| ACCS-07 | Phase 1 | Pending |
+| ACCS-01 | Phase 1 | Complete |
+| ACCS-07 | Phase 1 | Complete |
 | FUNL-01 | Phase 2 | Pending |
 | FUNL-02 | Phase 2 | Pending |
 | FUNL-03 | Phase 2 | Pending |
