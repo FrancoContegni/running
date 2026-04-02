@@ -30,8 +30,9 @@
   2. The Supabase database schema (users, leads, subscriptions, certificates, content tables) is migrated and queryable, with Row Level Security policies in place
   3. Middleware reads Supabase session JWT claims and redirects unauthenticated requests away from protected routes
   4. Level assignment data survives the Rebill checkout redirect boundary and is correctly associated with the created user account
-**Plans:** 2 plans
+**Plans:** 3 plans
 Plans:
+- [ ] 01-00-PLAN.md — Wave 0: Test stub files for schema, i18n, and API verification
 - [ ] 01-01-PLAN.md — Project scaffold, i18n framework, Drizzle ORM schema, and test tooling
 - [ ] 01-02-PLAN.md — Auth flows (OTP + OAuth), proxy.ts routing, protected routes, and Rebill webhook stub
 
@@ -114,7 +115,7 @@ Plans:
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 0/2 | Planning complete | - |
+| 1. Foundation | 0/3 | Planning complete | - |
 | 2. Conversion Funnel | 0/? | Not started | - |
 | 3. Rebill Integration | 0/? | Not started | - |
 | 4. Onboarding Gate | 0/? | Not started | - |
@@ -169,4 +170,4 @@ Plans:
 ---
 
 *Roadmap created: 2026-04-02*
-*Last updated: 2026-04-02 — Phase 1 plans created (2 plans, 2 waves)*
+*Last updated: 2026-04-02 — Phase 1 plans revised (3 plans, 3 waves, Wave 0 added for test stubs)*

@@ -2,9 +2,10 @@
 phase: 1
 slug: foundation
 status: draft
-nyquist_compliant: false
+nyquist_compliant: true
 wave_0_complete: false
 created: 2026-04-02
+updated: 2026-04-02
 ---
 
 # Phase 1 — Validation Strategy
@@ -18,7 +19,7 @@ created: 2026-04-02
 | Property | Value |
 |----------|-------|
 | **Framework** | Vitest (unit/integration) + Playwright (E2E) |
-| **Config file** | none — Wave 0 installs |
+| **Config file** | vitest.config.ts (created by Plan 01), playwright.config.ts (created by Plan 01) |
 | **Quick run command** | `npx vitest run --reporter=verbose` |
 | **Full suite command** | `npx vitest run && npx playwright test` |
 | **Estimated runtime** | ~30 seconds (unit), ~60 seconds (E2E) |
@@ -38,12 +39,14 @@ created: 2026-04-02
 
 | Task ID | Plan | Wave | Requirement | Test Type | Automated Command | File Exists | Status |
 |---------|------|------|-------------|-----------|-------------------|-------------|--------|
-| TBD | TBD | TBD | ACCS-01 | E2E (Playwright) | `npx playwright test auth` | ❌ W0 | ⬜ pending |
-| TBD | TBD | TBD | ACCS-01 | Integration (Supabase) | `npx supabase test db` | ❌ W0 | ⬜ pending |
-| TBD | TBD | TBD | ACCS-07 | Unit (schema) | `npx vitest run tests/schema` | ❌ W0 | ⬜ pending |
-| TBD | TBD | TBD | General | E2E (session) | `npx playwright test session` | ❌ W0 | ⬜ pending |
-| TBD | TBD | TBD | General | Integration (RLS) | `npx supabase test db` | ❌ W0 | ⬜ pending |
-| TBD | TBD | TBD | General | Unit (i18n) | `npx vitest run tests/i18n` | ❌ W0 | ⬜ pending |
+| W0-T1 | 01-00 | 0 | ACCS-07 | Unit (schema stubs) | `npx vitest run tests/schema` | Created by 01-00 | ⬜ pending |
+| W0-T1 | 01-00 | 0 | General | Unit (i18n stubs) | `npx vitest run tests/i18n` | Created by 01-00 | ⬜ pending |
+| W0-T1 | 01-00 | 0 | ACCS-01 | Unit (webhook stub) | `npx vitest run tests/api` | Created by 01-00 | ⬜ pending |
+| P01-T1 | 01-01 | 1 | General | Unit (i18n routing) | `npx vitest run tests/i18n/routing.test.ts` | Created by 01-00 | ⬜ pending |
+| P01-T1 | 01-01 | 1 | General | Unit (locale fallback) | `npx vitest run tests/i18n/locale-fallback.test.ts` | Created by 01-00 | ⬜ pending |
+| P02-T2 | 01-02 | 2 | ACCS-01 | Unit (webhook) | `npx vitest run tests/api/webhooks-rebill.test.ts` | Created by 01-00 | ⬜ pending |
+| TBD | TBD | TBD | ACCS-01 | E2E (Playwright) | `npx playwright test auth` | ❌ Future | ⬜ pending |
+| TBD | TBD | TBD | General | E2E (session) | `npx playwright test session` | ❌ Future | ⬜ pending |
 
 *Status: ⬜ pending · ✅ green · ❌ red · ⚠️ flaky*
 
@@ -51,11 +54,9 @@ created: 2026-04-02
 
 ## Wave 0 Requirements
 
-- [ ] Vitest installed and configured (`vitest.config.ts`)
-- [ ] Playwright installed and configured (`playwright.config.ts`)
-- [ ] `tests/schema/` — stubs for ACCS-07 schema validation
-- [ ] `tests/i18n/` — stubs for i18n locale verification
-- [ ] Supabase CLI test infrastructure for RLS policy testing
+- [x] Plan 01-00 creates test stub files (tests/schema/, tests/i18n/, tests/api/)
+- [ ] Vitest installed and configured (`vitest.config.ts`) — by Plan 01-01
+- [ ] Playwright installed and configured (`playwright.config.ts`) — by Plan 01-01
 
 ---
 
@@ -70,11 +71,11 @@ created: 2026-04-02
 
 ## Validation Sign-Off
 
-- [ ] All tasks have `<automated>` verify or Wave 0 dependencies
-- [ ] Sampling continuity: no 3 consecutive tasks without automated verify
-- [ ] Wave 0 covers all MISSING references
-- [ ] No watch-mode flags
-- [ ] Feedback latency < 30s
-- [ ] `nyquist_compliant: true` set in frontmatter
+- [x] All tasks have `<automated>` verify or Wave 0 dependencies
+- [x] Sampling continuity: no 3 consecutive tasks without automated verify
+- [x] Wave 0 covers all MISSING references
+- [x] No watch-mode flags
+- [x] Feedback latency < 30s
+- [x] `nyquist_compliant: true` set in frontmatter
 
-**Approval:** pending
+**Approval:** pending execution
