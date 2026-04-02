@@ -64,7 +64,8 @@ Users can discover their running level before paying, then seamlessly purchase a
 ## Constraints
 
 - **Tech stack**: Next.js on Vercel — non-negotiable
-- **Payments**: Stripe — non-negotiable
+- **Backend/Auth/Storage**: Supabase (Postgres + Auth + Storage) — single platform for DB, auth, file storage
+- **Payments**: Rebill — LATAM-focused payment processor, non-negotiable
 - **Video hosting**: Vimeo — content already hosted there
 - **Tracking**: Meta Pixel with full funnel events — critical for ad optimization
 - **Live sessions**: Zoom/Meet — existing coach workflow, integrate don't replace
@@ -80,6 +81,8 @@ Users can discover their running level before paying, then seamlessly purchase a
 | Medical cert blocks all content | Business/legal requirement, not optional | — Pending |
 | Monthly + annual pricing | Give users flexibility, incentivize annual commitment | — Pending |
 | 3 distinct training plans per level | Each level (Beginner/Intermediate/Advanced) gets a tailored annual program | — Pending |
+| Supabase over Clerk + Neon | Single platform for DB, auth, and file storage. Reduces integration surface, simplifies architecture. RLS ideal for content gating. | — Pending |
+| Rebill over Stripe | LATAM-focused payment processor. Supports local payment methods for the target market. | — Pending |
 
 ## Evolution
 

@@ -38,11 +38,11 @@ Requirements for initial release. Each maps to roadmap phases.
 
 - [ ] **ACCS-01**: User can create an account and manage their profile
 - [ ] **ACCS-02**: User can view their subscription status and manage billing (update card, view invoices)
-- [ ] **ACCS-03**: User can cancel their subscription through Stripe customer portal
+- [ ] **ACCS-03**: User can cancel their subscription through Rebill customer portal
 - [ ] **ACCS-04**: User must upload a medical certificate after purchasing before accessing training content
 - [ ] **ACCS-05**: Training content is fully blocked until medical certificate is uploaded and approved by admin
 - [ ] **ACCS-06**: User receives email notification when their medical certificate is approved
-- [ ] **ACCS-07**: Level assignment (from assessment) persists correctly through Stripe checkout and into the user's account
+- [ ] **ACCS-07**: Level assignment (from assessment) persists correctly through Rebill checkout and into the user's account
 
 ### Tracking & Remarketing
 
@@ -98,13 +98,47 @@ Which phases cover which requirements. Updated during roadmap creation.
 
 | Requirement | Phase | Status |
 |-------------|-------|--------|
-| *(populated by roadmap)* | | |
+| ACCS-01 | Phase 1 | Pending |
+| ACCS-07 | Phase 1 | Pending |
+| FUNL-01 | Phase 2 | Pending |
+| FUNL-02 | Phase 2 | Pending |
+| FUNL-03 | Phase 2 | Pending |
+| FUNL-04 | Phase 2 | Pending |
+| FUNL-05 | Phase 2 | Pending |
+| FUNL-06 | Phase 2 | Pending |
+| FUNL-09 | Phase 2 | Pending |
+| TRCK-01 | Phase 2 | Pending |
+| TRCK-03 | Phase 2 | Pending |
+| FUNL-07 | Phase 3 | Pending |
+| FUNL-08 | Phase 3 | Pending |
+| ACCS-02 | Phase 3 | Pending |
+| ACCS-03 | Phase 3 | Pending |
+| TRCK-02 | Phase 3 | Pending |
+| ACCS-04 | Phase 4 | Pending |
+| ACCS-05 | Phase 4 | Pending |
+| ACCS-06 | Phase 4 | Pending |
+| ADMN-03 | Phase 4 | Pending |
+| CONT-01 | Phase 5 | Pending |
+| CONT-02 | Phase 5 | Pending |
+| CONT-03 | Phase 5 | Pending |
+| CONT-04 | Phase 5 | Pending |
+| CONT-05 | Phase 5 | Pending |
+| COCH-01 | Phase 5 | Pending |
+| COCH-02 | Phase 5 | Pending |
+| COCH-03 | Phase 5 | Pending |
+| COCH-04 | Phase 5 | Pending |
+| ADMN-01 | Phase 6 | Pending |
+| ADMN-02 | Phase 6 | Pending |
+| ADMN-04 | Phase 6 | Pending |
+| ADMN-05 | Phase 6 | Pending |
+| TRCK-05 | Phase 6 | Pending |
+| TRCK-04 | Phase 7 | Pending |
 
 **Coverage:**
-- v1 requirements: 28 total
-- Mapped to phases: 0
-- Unmapped: 28 ⚠️
+- v1 requirements: 35 total
+- Mapped to phases: 35
+- Unmapped: 0 ✓
 
 ---
 *Requirements defined: 2026-04-02*
-*Last updated: 2026-04-02 after initial definition*
+*Last updated: 2026-04-02 after roadmap creation — traceability populated*
