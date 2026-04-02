@@ -1,0 +1,22 @@
+{
+  "common": {
+    "loading": "Cargando...",
+    "retry": "Reintentar",
+    "back": "Regresar"
+  },
+  "auth": {
+    "login": "Iniciar sesion",
+    "logout": "Cerrar sesion",
+    "emailPlaceholder": "tu@correo.com",
+    "otpSent": "Te enviamos un codigo a tu correo",
+    "verify": "Verificar",
+    "loginWithGoogle": "Continuar con Google",
+    "loginWithFacebook": "Continuar con Facebook",
+    "invalidOtp": "Codigo invalido. Intenta de nuevo.",
+    "otpExpired": "El codigo vencio. Solicita uno nuevo."
+  },
+  "nav": {
+    "dashboard": "Mi entrenamiento",
+    "account": "Mi cuenta"
+  }
+}

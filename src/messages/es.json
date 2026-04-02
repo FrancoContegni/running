@@ -1,0 +1,30 @@
+{
+  "common": {
+    "appName": "Running Club",
+    "loading": "Cargando...",
+    "error": "Ha ocurrido un error",
+    "retry": "Reintentar",
+    "save": "Guardar",
+    "cancel": "Cancelar",
+    "back": "Volver"
+  },
+  "auth": {
+    "login": "Iniciar sesion",
+    "logout": "Cerrar sesion",
+    "emailLabel": "Correo electronico",
+    "emailPlaceholder": "tu@correo.com",
+    "otpSent": "Te enviamos un codigo a tu correo",
+    "otpLabel": "Codigo de verificacion",
+    "otpPlaceholder": "123456",
+    "verify": "Verificar",
+    "loginWithGoogle": "Continuar con Google",
+    "loginWithFacebook": "Continuar con Facebook",
+    "invalidOtp": "Codigo invalido. Intenta de nuevo.",
+    "otpExpired": "El codigo expiro. Solicita uno nuevo."
+  },
+  "nav": {
+    "home": "Inicio",
+    "dashboard": "Mi entrenamiento",
+    "account": "Mi cuenta"
+  }
+}
