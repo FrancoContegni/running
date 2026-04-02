@@ -3,13 +3,13 @@ gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
 status: executing
-last_updated: "2026-04-02T23:16:07.930Z"
+last_updated: "2026-04-02T23:41:57.538Z"
 progress:
   total_phases: 7
   completed_phases: 0
   total_plans: 3
-  completed_plans: 1
-  percent: 33
+  completed_plans: 2
+  percent: 67
 ---
 
 # Project State: Running Club Funnel & Web App
@@ -24,14 +24,14 @@ progress:
 
 **Current focus:** Phase 01 — foundation
 
-**Stack:** Next.js 15 (App Router) + Clerk + Drizzle ORM + Neon PostgreSQL + Stripe + Vercel
+**Stack:** Next.js 16 (App Router) + Supabase Auth + Drizzle ORM + Supabase Postgres + Rebill + Vercel
 
 ---
 
 ## Current Position
 
 Phase: 01 (foundation) — EXECUTING
-Plan: 2 of 3
+Plan: 3 of 3
 **Active phase:** 1 — Foundation
 **Active plan:** None (not started)
 **Status:** Ready to execute
@@ -39,7 +39,7 @@ Plan: 2 of 3
 **Progress:**
 
 ```
-Phase 1 [███░░░░░░░] 33% (1/3 plans)
+Phase 1 [██████░░░░] 67% (2/3 plans)
 Phase 2 [          ] 0%
 Phase 3 [          ] 0%
 Phase 4 [          ] 0%
@@ -57,15 +57,14 @@ Overall: 0/7 phases complete
 | Phase/Plan | Duration (min) | Tasks | Files |
 |-----------|---------------|-------|-------|
 | Phase 01-foundation P00 | 5 | 1 | 5 |
+| Phase 01-foundation P01 | 21 | 2 | 25 |
 
 | Metric | Value |
 |--------|-------|
 | Phases complete | 0/7 |
-| Plans complete | 1/3 |
+| Plans complete | 2/3 |
 | Requirements mapped | 35/35 |
 | Requirements complete | 2/35 |
-
----
 
 ## Accumulated Context
 
@@ -73,21 +72,24 @@ Overall: 0/7 phases complete
 
 | Decision | Rationale | Phase |
 |----------|-----------|-------|
-| Clerk over Auth.js | Auth.js instability confirmed; Clerk Admin SDK maps to back-office requirements; publicMetadata for JWT claims | Phase 1 |
+| Supabase Auth over Clerk | Single platform for DB, auth, and file storage. RLS ideal for content gating. Supabase getClaims() for JWT validation. | Phase 1 |
+| Rebill over Stripe | LATAM-focused payment processor. Supports local payment methods for the target market. | Phase 1 |
 | Drizzle ORM over Prisma | 33KB vs 800KB bundle — eliminates cold-start on Vercel serverless; better for ad-burst traffic profile | Phase 1 |
-| Neon PostgreSQL | Serverless-optimised, branch-per-preview-deployment, scale-to-zero | Phase 1 |
-| Webhook-driven subscription state | App reads its own DB subscriptions table; Stripe webhooks sync it; never query Stripe at render time | Phase 3 |
-| Defence-in-depth gating | Middleware (JWT claims, fast) + Server Components (DB re-validation, accurate) — neither layer trusts the other | Phase 1 |
+| Supabase Postgres over Neon | Single platform — auth + DB + storage in one. Simpler architecture for this project. | Phase 1 |
+| Webhook-driven subscription state | App reads its own DB subscriptions table; Rebill webhooks sync it; never query Rebill at render time | Phase 3 |
+| Defence-in-depth gating | proxy.ts (JWT claims, fast) + Server Components (DB re-validation, accurate) — neither layer trusts the other | Phase 1 |
 | Vercel Blob for cert uploads | Zero-config, no HIPAA requirement makes S3 unnecessary | Phase 4 |
+| Deep namespace merge for i18n | Shallow top-level merge overwrites entire namespaces — deep merge preserves base keys not overridden regionally | Phase 1 |
 
 ### Critical Constraints
 
-- Pin Next.js >= 15.2.3 from first commit (CVE-2025-29927 — CVSS 9.1 middleware bypass)
-- Access grant must come from Stripe webhook, never from checkout redirect URL
+- Using Next.js 16.2.2 with proxy.ts (middleware.ts is deprecated in Next.js 16)
+- Use getClaims() in proxy.ts — never getSession() (no server-side JWT revalidation)
+- Access grant must come from Rebill webhook, never from checkout redirect URL
 - Meta CAPI must be architected alongside browser Pixel from Phase 2 (event_id deduplication)
 - Medical cert gate must ship simultaneously with admin cert queue — deploy one without the other = permanent user block
 - Vimeo domain-level privacy must be configured on every video before Phase 5 launches
-- Stripe `stripe_events` idempotency table required in Phase 3 to prevent duplicate webhook processing
+- Rebill idempotency check required in Phase 3 to prevent duplicate webhook processing
 
 ### Research Flags (Carry Forward)
 
@@ -115,8 +117,8 @@ Training content (3 levels x annual mesocycle plans) must be provided by the bus
 
 ## Session Continuity
 
-**Last action:** Completed 01-foundation-00-PLAN.md (2026-04-02) — test stub files created
-**Next action:** Execute 01-foundation-01-PLAN.md — project scaffold, i18n framework, Drizzle ORM schema, and test tooling
+**Last action:** Completed 01-foundation-01-PLAN.md (2026-04-02) — Next.js 16 scaffold, i18n, Drizzle ORM schema
+**Next action:** Execute 01-foundation-02-PLAN.md — remaining foundation work (Phase 1 Plan 3)
 
 **To resume after context loss:**
 
