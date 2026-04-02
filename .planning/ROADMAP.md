@@ -30,7 +30,10 @@
   2. The Supabase database schema (users, leads, subscriptions, certificates, content tables) is migrated and queryable, with Row Level Security policies in place
   3. Middleware reads Supabase session JWT claims and redirects unauthenticated requests away from protected routes
   4. Level assignment data survives the Rebill checkout redirect boundary and is correctly associated with the created user account
-**Plans**: TBD
+**Plans:** 2 plans
+Plans:
+- [ ] 01-01-PLAN.md — Project scaffold, i18n framework, Drizzle ORM schema, and test tooling
+- [ ] 01-02-PLAN.md — Auth flows (OTP + OAuth), proxy.ts routing, protected routes, and Rebill webhook stub
 
 ### Phase 2: Conversion Funnel
 **Goal**: A visitor arriving from a paid ad can discover their running level, have their email captured, and reach a Rebill checkout CTA — with full Meta Pixel event coverage from page load onward
@@ -111,7 +114,7 @@
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 0/? | Not started | - |
+| 1. Foundation | 0/2 | Planning complete | - |
 | 2. Conversion Funnel | 0/? | Not started | - |
 | 3. Rebill Integration | 0/? | Not started | - |
 | 4. Onboarding Gate | 0/? | Not started | - |
@@ -166,4 +169,4 @@
 ---
 
 *Roadmap created: 2026-04-02*
-*Last updated: 2026-04-02 — stack updated: Supabase replaces Clerk + Neon + Vercel Blob; Rebill replaces Stripe*
+*Last updated: 2026-04-02 — Phase 1 plans created (2 plans, 2 waves)*
