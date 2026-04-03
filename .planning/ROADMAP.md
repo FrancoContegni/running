@@ -9,7 +9,7 @@
 
 ## Phases
 
-- [ ] **Phase 1: Foundation** — Project scaffold, Supabase schema (DB + Auth + Storage), and middleware routing infrastructure
+- [x] **Phase 1: Foundation** — Project scaffold, Supabase schema (DB + Auth + Storage), and middleware routing infrastructure (completed 2026-04-03)
 - [ ] **Phase 2: Conversion Funnel** — Landing page, email capture, level assessment quiz, result reveal, and lead pipeline
 - [ ] **Phase 3: Rebill Integration** — Checkout, subscription plans, free trial, webhook state machine, and post-payment account creation
 - [ ] **Phase 4: Onboarding Gate** — Medical certificate upload to Supabase Storage, admin approval queue, and cert-gated content access
@@ -30,11 +30,11 @@
   2. The Supabase database schema (users, leads, subscriptions, certificates, content tables) is migrated and queryable, with Row Level Security policies in place
   3. Middleware reads Supabase session JWT claims and redirects unauthenticated requests away from protected routes
   4. Level assignment data survives the Rebill checkout redirect boundary and is correctly associated with the created user account
-**Plans:** 2/3 plans executed
+**Plans:** 3/3 plans complete
 Plans:
 - [x] 01-00-PLAN.md — Wave 0: Test stub files for schema, i18n, and API verification
 - [x] 01-01-PLAN.md — Project scaffold, i18n framework, Drizzle ORM schema, and test tooling
-- [ ] 01-02-PLAN.md — Auth flows (OTP + OAuth), proxy.ts routing, protected routes, and Rebill webhook stub
+- [x] 01-02-PLAN.md — Auth flows (OTP + OAuth), proxy.ts routing, protected routes, and Rebill webhook stub
 
 ### Phase 2: Conversion Funnel
 **Goal**: A visitor arriving from a paid ad can discover their running level, have their email captured, and reach a Rebill checkout CTA — with full Meta Pixel event coverage from page load onward
@@ -115,7 +115,7 @@ Plans:
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Foundation | 2/3 | In Progress|  |
+| 1. Foundation | 3/3 | Complete   | 2026-04-03 |
 | 2. Conversion Funnel | 0/? | Not started | - |
 | 3. Rebill Integration | 0/? | Not started | - |
 | 4. Onboarding Gate | 0/? | Not started | - |

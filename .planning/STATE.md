@@ -2,14 +2,14 @@
 gsd_state_version: 1.0
 milestone: v1.0
 milestone_name: milestone
-status: executing
-last_updated: "2026-04-02T23:41:57.538Z"
+status: verifying
+last_updated: "2026-04-02T23:59:53.918Z"
 progress:
   total_phases: 7
-  completed_phases: 0
+  completed_phases: 1
   total_plans: 3
-  completed_plans: 2
-  percent: 67
+  completed_plans: 3
+  percent: 100
 ---
 
 # Project State: Running Club Funnel & Web App
@@ -34,11 +34,11 @@ Phase: 01 (foundation) — EXECUTING
 Plan: 3 of 3
 **Active phase:** 1 — Foundation
 **Active plan:** None (not started)
-**Status:** Ready to execute
+**Status:** Phase complete — ready for verification
 
 **Progress:**
 
-```
+[██████████] 100%
 Phase 1 [██████░░░░] 67% (2/3 plans)
 Phase 2 [          ] 0%
 Phase 3 [          ] 0%
@@ -48,6 +48,7 @@ Phase 6 [          ] 0%
 Phase 7 [          ] 0%
 
 Overall: 0/7 phases complete
+
 ```
 
 ---
@@ -65,6 +66,7 @@ Overall: 0/7 phases complete
 | Plans complete | 2/3 |
 | Requirements mapped | 35/35 |
 | Requirements complete | 2/35 |
+| Phase 01-foundation P02 | 12 | 2 tasks | 12 files |
 
 ## Accumulated Context
 
@@ -80,11 +82,16 @@ Overall: 0/7 phases complete
 | Defence-in-depth gating | proxy.ts (JWT claims, fast) + Server Components (DB re-validation, accurate) — neither layer trusts the other | Phase 1 |
 | Vercel Blob for cert uploads | Zero-config, no HIPAA requirement makes S3 unnecessary | Phase 4 |
 | Deep namespace merge for i18n | Shallow top-level merge overwrites entire namespaces — deep merge preserves base keys not overridden regionally | Phase 1 |
+| getClaims() data shape | Returns { data: null OR { claims, header, signature } } — data itself is null when unauthenticated; always use data?.claims ?? null pattern | Phase 1 |
+| Suspense for cacheComponents | Next.js 16 cacheComponents requires Suspense wrappers for all async data fetching — pages render as Partial Prerender | Phase 1 |
+| AuthGate pattern | Defense-in-depth Server Component inside Suspense in (app)/layout.tsx for getClaims() re-validation on every render | Phase 1 |
 
 ### Critical Constraints
 
 - Using Next.js 16.2.2 with proxy.ts (middleware.ts is deprecated in Next.js 16)
 - Use getClaims() in proxy.ts — never getSession() (no server-side JWT revalidation)
+- Next.js 16 cacheComponents: all async uncached data access must be inside <Suspense> — force-dynamic is incompatible
+- Browser Supabase client must be initialized lazily (inside event handlers) to avoid prerender-time env var errors
 - Access grant must come from Rebill webhook, never from checkout redirect URL
 - Meta CAPI must be architected alongside browser Pixel from Phase 2 (event_id deduplication)
 - Medical cert gate must ship simultaneously with admin cert queue — deploy one without the other = permanent user block
@@ -117,8 +124,8 @@ Training content (3 levels x annual mesocycle plans) must be provided by the bus
 
 ## Session Continuity
 
-**Last action:** Completed 01-foundation-01-PLAN.md (2026-04-02) — Next.js 16 scaffold, i18n, Drizzle ORM schema
-**Next action:** Execute 01-foundation-02-PLAN.md — remaining foundation work (Phase 1 Plan 3)
+**Last action:** Completed 01-foundation-02-PLAN.md (2026-04-02) — Supabase auth flows, protected routes, OTP/OAuth login, Rebill webhook stub
+**Next action:** Phase 1 complete — proceed to Phase 2 (landing page and assessment funnel) via /gsd:transition
 
 **To resume after context loss:**
 
